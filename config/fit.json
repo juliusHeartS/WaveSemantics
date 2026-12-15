@@ -1,0 +1,86 @@
+{
+  "carrier/continuation/continuacion_fina_desarrollo.json": {
+    "decisiones": {
+      "250": {
+        "tasa": 0.35,
+        "umbral": 0.0,
+        "valido": true
+      },
+      "500": {
+        "tasa": 0.35,
+        "umbral": 0.35,
+        "valido": true
+      },
+      "625": {
+        "tasa": 0.65,
+        "umbral": 0.7,
+        "valido": true
+      },
+      "1000": {
+        "tasa": 1.0,
+        "umbral": 0.7,
+        "valido": true
+      },
+      "1250": {
+        "tasa": 0.65,
+        "umbral": 0.7,
+        "valido": true
+      },
+      "2500": {
+        "tasa": 0.08,
+        "umbral": 0.35,
+        "valido": true
+      }
+    }
+  },
+  "paths/models/politica_2500.json": {
+    "peso_anterior": 0.0,
+    "innovacion": 0.5
+  },
+  "paths/models/secuencia_2500.json": {
+    "beta": 0.35
+  },
+  "paths/models/politica_250.json": {
+    "peso_anterior": 0.25,
+    "innovacion": 0.5
+  },
+  "paths/models/secuencia_500.json": {
+    "beta": 0.8
+  },
+  "paths/models/secuencia_625.json": {
+    "beta": 0.8
+  },
+  "paths/models/secuencia_1000.json": {
+    "beta": 0.8
+  },
+  "paths/models/politica_1000.json": {
+    "peso_anterior": 0.0,
+    "innovacion": 0.5
+  },
+  "paths/models/secuencia_250.json": {
+    "beta": 0.35
+  },
+  "paths/models/secuencia_1250.json": {
+    "beta": 0.8
+  },
+  "paths/models/politica_1250.json": {
+    "peso_anterior": 0.0,
+    "innovacion": 0.5
+  },
+  "paths/models/politica_625.json": {
+    "peso_anterior": 0.25,
+    "innovacion": 0.5
+  },
+  "paths/models/politica_500.json": {
+    "peso_anterior": 0.0,
+    "innovacion": 0.5
+  },
+  "paths/context/modelo/sintesis.json": {
+    "temperatura": 1.0,
+    "duracion": 5
+  },
+  "paths/zoom/modelo/sintesis.json": {
+    "temperatura": 0.65,
+    "duracion": 5
+  }
+}

@@ -6,16 +6,36 @@ Learn from a family of high-resolution signals and generate multiple complete wa
 
 The synthetic experiment spans one second. The EEG application uses two seconds of eyes-closed O2 from MPI-LEMON. The two experiments use separate fitted parameters and spectral references.
 
-## Synthetic records
+## Quick start
 
-Use Python 3.13 and run the following commands from the repository root.
+The [model coefficients](https://github.com/juliusHeartS/WaveSemantics/releases/tag/v1.0.0) are part of this repository's release. A clone contains the source and the [checksum manifest](config/assets.json). The installer retrieves the selected packages. Synthetic signals are generated locally. EEG recordings come from the original data provider.
 
+Use Python 3.13, Git and curl. The following example reproduces a 625 → 5000 reconstruction with the released parameters.
+
+    git clone https://github.com/juliusHeartS/WaveSemantics.git
+    cd WaveSemantics
     python3 -m venv .venv
     source .venv/bin/activate
     python -m pip install -r requirements.txt
     python -m waves.data
+    python -m waves.assets common 625
+    python -m waves.figures synthetic --k 625
 
 This creates 8,192 training signals, 2,048 validation signals and an additional sample of 1,024 signals. The program checks the SHA-256 digests of the arrays and split. Set WAVE_HOME to change the default work directory.
+
+Open **work/figures/synthetic_625.pdf** to inspect the waveforms, the observations and the time-frequency maps. For the full evaluation, see the [reproduction guide](docs/reproduction.md) and the [method and implementation map](docs/method.md).
+
+## Notebooks
+
+Open these notebooks in a Jupyter frontend using the Python environment above. Run the cells from top to bottom. The fitting and full evaluation commands are opt-in.
+
+1. [Family discovery and conditional frequency statistics](notebooks/01_Family.ipynb)
+2. [Eight synthetic draws, selection and superlet maps](notebooks/02_Synthetic.ipynb)
+3. [Eyes-closed O2 with participant-disjoint evaluation](notebooks/03_EEG.ipynb)
+4. [Paired recovery and temporal context controls](notebooks/04_Evaluation.ipynb)
+5. [Fitting from a clean workspace](notebooks/05_Fitting.ipynb)
+
+Run the offline contract checks with `python -m unittest discover -s tests`. The commands in the reproduction guide verify numerical results after each experiment.
 
 ## Sources
 
