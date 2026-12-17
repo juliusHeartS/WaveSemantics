@@ -24,31 +24,14 @@ def compare(actual, fields, reference, tol=1e-9):
 
 
 def verify(track):
-    if track == "synthetic":
-        scores = pd.read_csv(RESULTS / "test.csv").set_index("K")
-        for k, *values in EXPECTED["synthetic"]:
-            compare(
-                scores.loc[k],
-                ["opportunities", "G", "C", "I", "phase", "false", "best_single"],
-                values,
-                0,
-            )
-        for k, joint, phase, extra, delta in EXPECTED["policy"]:
-            table = pd.read_csv(RESULTS / f"test_{k}.csv")
-            np.testing.assert_array_equal(
-                table[["policy_joint", "policy_phase", "policy_false"]].sum().values,
-                [joint, phase, extra],
-            )
-            actual = (table.policy_index != table.global_index).sum()
-            if actual != delta:
-                raise AssertionError(
-                    f"K={k}: {actual} changed choices, expected {delta}. Check dependency versions."
-                )
-        order = pd.read_csv(RESULTS / "independent.csv").set_index(["K", "ms"])
-        for k, ms, *values in EXPECTED["order"]:
-            compare(order.loc[k, ms], ["n", "correct", "shuffle"], values, 1e-6)
+    if track in ("synthetic", "validation"):
+        from .trajectory import verify_files
+
+        return verify_files("test" if track == "synthetic" else "val")
     elif track == "conditional":
-        table = pd.read_csv(RESULTS / "conditional_results.csv").set_index("K")
+        table = pd.read_csv(RESULTS / "transformer/conditional_results.csv").set_index(
+            "K"
+        )
         for k, *values in EXPECTED["conditional"]:
             compare(table.loc[k], ["events", "local", "adjacent", "distant"], values)
     elif track == "discovery":
@@ -70,15 +53,6 @@ def verify(track):
                 ["generator", "conformer", "participants"],
                 values,
                 tol=1e-5,
-            )
-    elif track == "validation":
-        scores = pd.read_csv(RESULTS / "validation.csv").set_index(["K", "method"])
-        for k, key, *values in EXPECTED["validation"]:
-            compare(
-                scores.loc[k, key],
-                ["fast_count", "fast_joint", "aligned", "extra"],
-                values,
-                0,
             )
     else:
         raise ValueError(track)

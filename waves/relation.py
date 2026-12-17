@@ -164,7 +164,11 @@ def entrenar(epochs=30):
 
 
 class Relacional(GeneradorZoom):
-    def __init__(self):
+    def __init__(self, encoder=None):
+        if encoder is not None:
+            self.config = json.loads((M / "sintesis.json").read_text())
+            self.network = encoder
+            return
         super().__init__()
         if (M / "sintesis.json").is_file():
             self.config = json.loads((M / "sintesis.json").read_text())

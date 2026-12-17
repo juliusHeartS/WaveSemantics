@@ -7,7 +7,7 @@ from threadpoolctl import threadpool_limits
 
 from . import KS, WORK, N
 from .data import additional, load
-from .inference import EEG, Synthetic, synthetic_bank
+from .inference import EEG, Synthetic
 
 
 def superlets(waves, fs, frequencies):
@@ -69,7 +69,7 @@ def example(family="synthetic", k=625):
                 j = int(np.flatnonzero(ids == 3324)[0])
                 start = j // 16 * 16
                 x = w[ids[start : start + 16]]
-                out = Synthetic(k, synthetic_bank(True))(
+                out = Synthetic(k)(
                     x[:, :: N // k], 910004 + k + 101 * start, "local_global"
                 )
                 i, fs, ms, name = (
@@ -81,7 +81,7 @@ def example(family="synthetic", k=625):
             elif family == "synthetic":
                 x = additional()[:16].copy()
                 out = Synthetic(k)(x[:, :: N // k], 520400 + k)
-                i, fs, ms, name = 12, 5000, 400, "Synthetic sample · wave 50012"
+                i, fs, ms, name = 12, 5000, 400, "Synthetic test · wave 50012"
             else:
                 raise ValueError(family)
     return dict(
@@ -104,7 +104,7 @@ def plot(case, start=None):
     if start is None:
         start = case["start"]
     end = start + 40
-    x = np.stack([case["native"], case["selected"], case["control"]])
+    x = np.stack([case["native"], case["control"], case["selected"]])
     t = np.arange(N) * 1000 / fs
     show = (t >= start) & (t < end)
     if not show.any():
@@ -112,11 +112,11 @@ def plot(case, start=None):
     d = N // k
     fig = plt.figure(figsize=(11, 8.5), layout="constrained")
     grid = fig.add_gridspec(3, 3, height_ratios=(1, 1, 1.5))
-    labels = ["Original", f"Generator · draw {case['candidate']} of 8", "Conformer"]
-    colors = ["#1B2534", "#BD3128", "#1D659F"]
+    labels = ["Original", "Conformer", f"Transformer · draw {case['candidate']} of 8"]
+    colors = ["#1B2534", "#1D659F", "#BD3128"]
     for row in (0, 1):
         ax = fig.add_subplot(grid[row, :])
-        for v, c, label, ls in zip(x, colors, labels, ["-", "-", "--"]):
+        for v, c, label, ls in zip(x, colors, labels, ["-", "--", "-"]):
             ax.plot(t, v, c=c, ls=ls, lw=1.15 if row else 0.7, label=label)
         if row:
             ax.scatter(
@@ -173,7 +173,7 @@ if __name__ == "__main__":
     p.add_argument("family", choices=["synthetic", "validation", "eeg"])
     p.add_argument("--k", type=int, nargs="+", choices=KS, default=[625])
     args = p.parse_args()
-    folder = WORK / "figures"
+    folder = WORK / "figures" / "transformer"
     folder.mkdir(exist_ok=True, parents=True)
     for k in args.k:
         case = example(args.family, k)

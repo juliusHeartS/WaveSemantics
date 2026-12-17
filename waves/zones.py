@@ -184,10 +184,13 @@ def train(k):
 
 
 class Copia:
-    def __init__(self, k):
+    def __init__(self, k, *, encoder=None):
         if k not in KS:
             raise ValueError(k)
         self.k = k
+        if encoder is not None:
+            self.model = Relacional(encoder) if k == 250 else encoder
+            return
         if k == 250:
             self.model = Relacional()
         else:

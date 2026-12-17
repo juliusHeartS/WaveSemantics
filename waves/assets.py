@@ -55,9 +55,9 @@ def install(group):
             )
     WORK.mkdir(parents=True, exist_ok=True)
     local = os.getenv("WAVE_ASSET_DIR")
-    archive = Path(local or WORK) / (group + ".zip")
+    archive = Path(local or WORK) / spec["archive"]
     if not local and (not archive.exists() or archive.stat().st_size < spec["bytes"]):
-        fetch(f"{URL}/{group}.zip", archive)
+        fetch(f"{URL}/{archive.name}", archive)
     if digest(archive) != spec["sha256"]:
         raise ValueError(f"Checksum mismatch: {archive}")
     with tempfile.TemporaryDirectory(dir=WORK) as tmp, zipfile.ZipFile(archive) as z:

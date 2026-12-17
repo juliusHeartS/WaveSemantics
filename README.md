@@ -6,24 +6,30 @@ Learn from a family of high-resolution signals and generate multiple complete wa
 
 The synthetic experiment spans one second. The EEG application uses two seconds of eyes-closed O2 from MPI-LEMON. The two experiments use separate fitted parameters and spectral references.
 
-## Quick start
+## Run the Transformer generator
 
-The [model coefficients](https://github.com/juliusHeartS/WaveSemantics/releases/tag/v1.0.0) are part of this repository's release. A clone contains the source and the [checksum manifest](config/assets.json). The installer retrieves the selected packages. Synthetic signals are generated locally. EEG recordings come from the original data provider.
+The [six Transformer checkpoints](weights/transformer/) ship with the code. Each checkpoint processes 19 overlapping intervals for one input resolution. The [version 1 release](https://github.com/juliusHeartS/WaveSemantics/releases/tag/v1.0.0) supplies the frozen feature extractors, conditional synthesis parameters, Conformer and eyes-closed EEG weights. The installer checks the [download inventory](config/assets.json). Inference checks the [Transformer hashes](config/transformer.json).
 
-Use Python 3.13, Git and curl. The following example reproduces a 625 → 5000 reconstruction with the released parameters.
+Use Python 3.13, Git and curl. Run these commands from a fresh checkout. The example uses 625 observations of a one-second waveform and reconstructs 5000 samples.
 
     git clone https://github.com/juliusHeartS/WaveSemantics.git
     cd WaveSemantics
-    python3 -m venv .venv
+    python3.13 -m venv .venv
     source .venv/bin/activate
     python -m pip install -r requirements.txt
     python -m waves.data
     python -m waves.assets common 625
-    python -m waves.figures synthetic --k 625
+    python -m waves.trajectory --k 625
+    python -m waves.figures validation --k 625
 
-This creates 8,192 training signals, 2,048 validation signals and an additional sample of 1,024 signals. The program checks the SHA-256 digests of the arrays and split. Set WAVE_HOME to change the default work directory.
+Open **work/figures/transformer/validation_625.pdf** to compare the original, the Conformer and one selected Transformer draw in the same interval. The local time-frequency maps use a common amplitude scale. The [synthetic notebook](notebooks/02_Synthetic.ipynb) displays all eight draws.
 
-Open **work/figures/synthetic_625.pdf** to inspect the waveforms, the observations and the time-frequency maps. For the full evaluation, see the [reproduction guide](docs/reproduction.md) and the [method and implementation map](docs/method.md).
+## Check all six grids
+
+    python -m waves.assets common 250 500 625 1000 1250 2500
+    python -m waves.trajectory
+
+This checks 16 test and 16 validation inputs on each grid against the saved aggregate metrics, event counts and selected-draw checksums. For the complete evaluation, run `python -m waves.trajectory --full`. [Reproduction instructions](docs/reproduction.md) describe dataset generation, the two selection protocols, EEG access and the output CSV files. To supply an observation array directly, see the [Python example](docs/method.md). All generated files use the local `work/` directory or the path set in `WAVE_HOME`.
 
 ## Notebooks
 
@@ -32,7 +38,7 @@ Open these notebooks in a Jupyter frontend using the Python environment above. R
 1. [Family discovery and conditional frequency statistics](notebooks/01_Family.ipynb)
 2. [Eight synthetic draws, selection and superlet maps](notebooks/02_Synthetic.ipynb)
 3. [Eyes-closed O2 with participant-disjoint evaluation](notebooks/03_EEG.ipynb)
-4. [Paired recovery and temporal context controls](notebooks/04_Evaluation.ipynb)
+4. [Paired Transformer and Conformer evaluation](notebooks/04_Evaluation.ipynb)
 5. [Fitting from a clean workspace](notebooks/05_Fitting.ipynb)
 
 Run the offline contract checks with `python -m unittest discover -s tests`. The commands in the reproduction guide verify numerical results after each experiment.

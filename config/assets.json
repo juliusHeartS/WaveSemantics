@@ -1,108 +1,98 @@
 {
-  "eeg": {
-    "sha256": "367b81c3ca03249e9c407785f9d82f98f38ca925fc0a89924a8526b3661e3cdb",
-    "bytes": 1597637,
-    "files": {
-      "eeg/open/traductor.pt": "dc44ff8275eb4752c652ff0d6d6e5ce8ff7d361818b96881ad9d01b4b6e2bc54",
-      "eeg/open/traductor_reglas.pt": "489fb424a56b72b1d958ccd6fa9d66e806e5dd102a41f4ab94d5a98d334a975b",
-      "eeg/closed/pesos/generador.pt": "b3916fe466838a8990a14fa3d9ffaf34aee3a4e553ec19ec247c4f46c4479e62",
-      "eeg/closed/pesos/conformer.pt": "72554a8564e7b6c0e256aad4ee68e884924f8e1a3e128743b7958b4b2dfe7966"
-    }
-  },
   "common": {
-    "sha256": "96aa7e3d77d34e14246e038adf878ac954485817453804e755c4f82c7a72d3fc",
-    "bytes": 15511038,
+    "archive": "synthetic-conformer.zip",
     "files": {
-      "carrier/models/generador_semantico.pt": "e36cfa1e722f36eeed3ef6434ab160a089057522973a0083abfc5049a79565e2",
-      "carrier/models/conformer.pt": "ee98ea153c2ca0c991e5435d62b8ed09011bcf4b7d1771c14046dd53e82b5083",
-      "carrier/continuation/continuacion_250.joblib": "c0f3b759129cb2354d0683bd0605588d18cc4aaf783ad9599f475773aa8dafa3",
-      "carrier/continuation/continuacion_500.joblib": "5807e9f9c99419bc57bde6b6eb0f508e64621f5118a61ba7e3c4f4bbbb293e67",
-      "carrier/continuation/continuacion_625.joblib": "f82f82eaf0ba21e7c59626ba1d3aeb4597bce027a093d7b7da4e083863483955",
-      "carrier/continuation/continuacion_1000.joblib": "e29de34d776374c1e5f022f2ddbdb51695511b353bb880ebddd933943324e1f4",
-      "carrier/continuation/continuacion_1250.joblib": "772b068788eca36bc725a74a6ebb32cf79b6eb285076a04385d4d5a88f075f1a",
-      "carrier/continuation/continuacion_2500.joblib": "3afc297583400165933a4eebae825c0e8ef1ae57559001571e55d3d114ba8c88",
-      "carrier/continuation/continuacion_fina_desarrollo.json": "10fbd5afed9ea275a4f17b9ddf3e0cd5e28d86407cf0f4e0c0305ce9f969ce78",
-      "paths/zoom/modelo/camino.pt": "a3f949480f7e230249a89e706d6d42488b81816e3667d4285212c53b7aff7440",
-      "paths/zoom/modelo/sintesis.json": "6f347b414a3044cdf9c5988c8c6ef8b2756955beead3b7938ba51ed6086d784a",
-      "paths/context/modelo/relacion_250.pt": "1acecc6d8c939dd321f65f4992ad71f2479387b77992eca476997e93a2209ba5",
-      "paths/context/modelo/sintesis.json": "6f6add8c210a08d6a800d890b10a70e2600edc573880eebd82d7f9f523d5455c"
-    }
+      "carrier/models/conformer.pt": "ee98ea153c2ca0c991e5435d62b8ed09011bcf4b7d1771c14046dd53e82b5083"
+    },
+    "bytes": 840362,
+    "sha256": "3e691d49a408259180b594df8b94256bd86fcf5173960e38a5d873d9cab5047d"
+  },
+  "eeg": {
+    "archive": "eeg-closed.zip",
+    "files": {
+      "eeg/closed/pesos/conformer.pt": "72554a8564e7b6c0e256aad4ee68e884924f8e1a3e128743b7958b4b2dfe7966",
+      "eeg/closed/pesos/generador.pt": "b3916fe466838a8990a14fa3d9ffaf34aee3a4e553ec19ec247c4f46c4479e62"
+    },
+    "bytes": 1092667,
+    "sha256": "21b9c96c5a93e0140a23c13096306fd13f1cd0e21ac8a333b51b5564d1cd2cc9"
   },
   "250": {
-    "sha256": "015af78ec786a60969f8441fd9d386109a275a2a4593b21d5d7e4afd97c4c2b0",
-    "bytes": 110175210,
+    "archive": "synthetic-250.zip",
     "files": {
+      "paths/features/encoder_250.pt": "7264a106fcf4f260d72c38911d1f04c034b386ebd71c8c584c981194aab9ae41",
       "paths/models/K250.joblib": "8d0458459ec93271964676012f8b4d9cc132b97f4ca9718a71614126d2e15fcf",
       "paths/models/innovacion_250.joblib": "92c1c8936ff0cf9b938e3495bc50bd4de289124fba4748ba9c02ccbafe46af4b",
-      "paths/models/transiciones_250.npz": "319b21649e6344389f7add0754785843212ce745e10e249815f06eeb03820d43",
       "paths/models/secuencia_250.json": "c8092c1694422dac9098c3513a27695194644023363d4c1d0da5716684e53ec4",
       "paths/models/politica_250.json": "cdb3ac9e73204895298985112bcb1227707fd878e91df7d9030f75faa8f95177",
-      "paths/multik/modelo/eleccion_250.joblib": "2179d0b947d22d6595fa833c04c80a96a421c7e0321450cae895931988ef9803"
-    }
+      "paths/features/transitions_250.npz": "87ff6d5e1cbe90eca62ffe2b201502dbaf9d0e17fe5fddd258216c652488508e",
+      "paths/context/modelo/sintesis.json": "6f6add8c210a08d6a800d890b10a70e2600edc573880eebd82d7f9f523d5455c"
+    },
+    "bytes": 111016046,
+    "sha256": "ce54d21934e20bfbd50dda84fb7de10fd75587a081c0ee90a2d199617b6dd04f"
   },
   "500": {
-    "sha256": "a255e5a138b209292be54e7a5073662039efb984c8f500030fee226932f8e9d2",
-    "bytes": 98155090,
+    "archive": "synthetic-500.zip",
     "files": {
+      "paths/features/encoder_500.pt": "35a5412424d13833e9643c0ff32d9429c99a83b4198f91aa0b88759586ce9a9b",
       "paths/models/K500.joblib": "e26bbbdb6f71239b61a618e5e31f490deeb7cb9b523dcd57c05027c48bd058e9",
       "paths/models/innovacion_500.joblib": "2e8033e7ba314d36fff7d056e7c8af1a6f2b249a0296ef0d55ec269fe04085b9",
-      "paths/models/transiciones_500.npz": "a627c95447a05926d4a8a986e37c84c8928370643f5e53b60452a65fc4acb738",
       "paths/models/secuencia_500.json": "e0c053ae2cd3bb22fb8f07fdda2dd15f152f00de8de1fffaa3a6d489e1183efa",
       "paths/models/politica_500.json": "fa15e95155b886c51adeef67dc176e4b8db415fdb290de6c814c9788499482c8",
-      "paths/multik/modelo/eleccion_500.joblib": "71022e907e0be4bd398132942b7e4818c3a06153446816b13c13458bac9dda51",
-      "paths/multik/modelo/500.pt": "508f049068936e77e17986ceb22ca33a00d01f12b0fa5acd0717b48f9efc1c4e"
-    }
+      "paths/features/transitions_500.npz": "7afb66442d569214e996c257f7c7becbb67495d11fbd411e9335a56287ebc199"
+    },
+    "bytes": 97448791,
+    "sha256": "ed2f9270ce9aa15349419e6bbbdee919e3e2c42c58514f2d67a30a6a19b31257"
   },
   "625": {
-    "sha256": "fa405fa14bfc1ec1353f9905ac355628970a853550647e200bd4cc2227ccbd87",
-    "bytes": 81067344,
+    "archive": "synthetic-625.zip",
     "files": {
+      "paths/features/encoder_625.pt": "fb9b6d7724d1214b7036b13083fbeceb7776f5202e378868d76e8acd56b7591e",
       "paths/models/K625.joblib": "c97f4deb56a755b25c5e49225dac38410388eb7a500ef8ccadf61c583fcf4a8d",
       "paths/models/innovacion_625.joblib": "661e04cd396c2dc91adb41319693d435509bf8c673efc80d69efdbd0bb0c5f26",
-      "paths/models/transiciones_625.npz": "e3a6883d6a5eaaf29aa9dddf7a4160d1a27ab6ca35cc044f0a0e56fde64d8240",
       "paths/models/secuencia_625.json": "e0c053ae2cd3bb22fb8f07fdda2dd15f152f00de8de1fffaa3a6d489e1183efa",
       "paths/models/politica_625.json": "cdb3ac9e73204895298985112bcb1227707fd878e91df7d9030f75faa8f95177",
-      "paths/multik/modelo/eleccion_625.joblib": "6a19fa7386bc725b75593fdfe273b111ba830b8276092b3831be3cbf980ef50a",
-      "paths/multik/modelo/625.pt": "b95b58194ea9654ac145d6caca4bc0d87538c8875ba8382faee6ad195b8ec5c5"
-    }
+      "paths/features/transitions_625.npz": "152eac76e5db63db6e9f2e2d538ef7abfaa333980755573f61c9cd3d4fc50468"
+    },
+    "bytes": 80359785,
+    "sha256": "2f1ed53614d921733c9ccff0d61d3c421779454fa6797461e129a8d2ebd54275"
   },
   "1000": {
-    "sha256": "14816bdf6fcc9ac9e12042d87153105b5d3390d6ce19e10490a6580966ffb0da",
-    "bytes": 53744038,
+    "archive": "synthetic-1000.zip",
     "files": {
+      "paths/features/encoder_1000.pt": "947a658fb2696cd134bbeb85ef99d8bed442d75746192772dbaf1d290fc784a3",
       "paths/models/K1000.joblib": "c3205e091efdf41919a0202efa07d21305428387a70aa6f8bfc556a6ffaa00aa",
       "paths/models/innovacion_1000.joblib": "bdff4909822a7daee3b1e333517f30c72e2284ca38c1774dcbcba0bbeacf3616",
-      "paths/models/transiciones_1000.npz": "db488088b0086eab72dce634be0995c298d570e9bbcc3fe4cfe262ec38e2500a",
       "paths/models/secuencia_1000.json": "e0c053ae2cd3bb22fb8f07fdda2dd15f152f00de8de1fffaa3a6d489e1183efa",
       "paths/models/politica_1000.json": "fa15e95155b886c51adeef67dc176e4b8db415fdb290de6c814c9788499482c8",
-      "paths/multik/modelo/eleccion_1000.joblib": "9238d8ca77e5ad1d9a843e20149b3b526f22fe70e69a6cb681fd3ccc78e8bcd3",
-      "paths/multik/modelo/1000.pt": "038cdfa555795f9f3022f515cd9431c4efa9b378869f49467d2b6f344597a546"
-    }
+      "paths/features/transitions_1000.npz": "f435d51a21e5e207b59deabc354c0ce3701ff8b5ad9ff951e389b262dd8019dc"
+    },
+    "bytes": 53041081,
+    "sha256": "d934a6c88e53bb98cbb640a6378095845ef7c428d632d7f3de0e1c921a708828"
   },
   "1250": {
-    "sha256": "b8b08836cd129d010e0557ed529e37c2aeb76c447e049712cf5fb0b53f14b537",
-    "bytes": 44498881,
+    "archive": "synthetic-1250.zip",
     "files": {
+      "paths/features/encoder_1250.pt": "c8740d9c290e42f000a340d68e88e9e64ba346183e23be3ef37aea68b346ccaa",
       "paths/models/K1250.joblib": "4b2f12055f2c3b4671ff9d4ffed8dc54aba59d35dc87385405b7a286bc3fb997",
       "paths/models/innovacion_1250.joblib": "811967439f1fa9a2860e2c97a278cd16fb88668765587506a3f1c2466031a608",
-      "paths/models/transiciones_1250.npz": "fdac97dc3041216547cad2562e9f2de922f57145e97b68a956d7617d4a53b677",
       "paths/models/secuencia_1250.json": "e0c053ae2cd3bb22fb8f07fdda2dd15f152f00de8de1fffaa3a6d489e1183efa",
       "paths/models/politica_1250.json": "fa15e95155b886c51adeef67dc176e4b8db415fdb290de6c814c9788499482c8",
-      "paths/multik/modelo/eleccion_1250.joblib": "89bae74cd68fc82162b6e1cc0cbe6f5d80c1daba1e8e309b442ebb9bd86eedd1",
-      "paths/multik/modelo/1250.pt": "71d84ba166a263dae6fad95b78648da03502399180290ad9a306ec315407a739"
-    }
+      "paths/features/transitions_1250.npz": "4504924e243d0f5fecca9b04b510a63260d280bf3cdbe1a1e3786472aa48c9a5"
+    },
+    "bytes": 43795337,
+    "sha256": "0c5d2d752f06c3f2634f34eb21265e844a4449f0aa2178da1d3bef60ebfd38f5"
   },
   "2500": {
-    "sha256": "177ec8cf6e701e689c2b495da6941cdd0e4ca9488445acfa67a311582b718b5f",
-    "bytes": 23189154,
+    "archive": "synthetic-2500.zip",
     "files": {
+      "paths/features/encoder_2500.pt": "09035fd914ba48b8042fc6ce76b605d5174906e29241113b9ad7a21a521a1609",
       "paths/models/K2500.joblib": "33bfd3559df4fd7a499c27ac6182a16cb0e031a4c65ccd675775d36d29cfe84d",
       "paths/models/innovacion_2500.joblib": "41850d27cf53388193fefef02452f8a4d73b07fdc144af4feb74f45a2428e9ff",
-      "paths/models/transiciones_2500.npz": "3f45cd37d7a4015275a19924fd11e612bac67f8a6a58a187b587e8056010113e",
       "paths/models/secuencia_2500.json": "c8092c1694422dac9098c3513a27695194644023363d4c1d0da5716684e53ec4",
       "paths/models/politica_2500.json": "fa15e95155b886c51adeef67dc176e4b8db415fdb290de6c814c9788499482c8",
-      "paths/multik/modelo/eleccion_2500.joblib": "35a957d91a8fdea1bd855dead9ea9504b95866c254eca8cd818a3cf9844abd7b",
-      "paths/multik/modelo/2500.pt": "077ae1a2d1dca9a92106fb4cdf71195d6083ad083480b301a21e8ecdae84102a"
-    }
+      "paths/features/transitions_2500.npz": "2d177098a487ce2d56cf45c09d442f8ae6bc39e2af1a889599dce7737be7d64d"
+    },
+    "bytes": 22611407,
+    "sha256": "e0758d057e8d9779a13a43043d327a986933bc95df2e10be351ea60246f2d810"
   }
 }

@@ -69,7 +69,7 @@ class Contract(unittest.TestCase):
             patch("waves.assets.WORK", Path(d)),
             patch.dict("os.environ", {"WAVE_ASSET_DIR": d}),
         ):
-            (Path(d) / "eeg.zip").write_bytes(b"invalid")
+            (Path(d) / INVENTORY["eeg"]["archive"]).write_bytes(b"invalid")
             with self.assertRaises(ValueError):
                 install("eeg")
 

@@ -7,7 +7,7 @@ from scipy.fft import rfft
 from . import KS, WORK
 from .data import additional, load
 
-CHECK = WORK / "results"
+CHECK = WORK / "results" / "transformer"
 
 
 def peaks(x, k):
@@ -48,10 +48,6 @@ def extract():
     for k in KS:
         f, h = peaks(x, k).transpose(2, 0, 1)
         hit = (native[..., 0] * 25 > k / 2 + 25) & (native[..., 1] == 1)
-        if (CHECK / f"order_{k}.csv").exists():
-            assert np.array_equal(
-                hit[n:].sum(1), pd.read_csv(CHECK / f"order_{k}.csv").hi
-            )
         z = hit[:, 1:-1].astype(np.int32)
         local = (2 * (f - 1) + h)[:, 1:-1]
         bank[f"z_{k}"] = z[n:].astype("uint8")
@@ -76,7 +72,6 @@ def extract():
 def rates():
     rows = []
     paired = []
-    spread = []
     with np.load(CHECK / "conditional_cells.npz") as a:
         for k in KS:
             z = a[f"z_{k}"]
@@ -110,20 +105,6 @@ def rates():
                 loss.append(risk)
             paired.extend((loss[0] - loss[1], loss[2] - loss[1]))
             rows.append(row)
-            if not (CHECK / f"order_{k}.csv").exists():
-                continue
-            t = pd.read_csv(CHECK / f"order_{k}.csv").query("hi3>0")
-            d = 5 * t.ordered_3 - sum((t[f"p{i}_3"] for i in range(5)))
-            spread.append(
-                dict(
-                    K=k,
-                    n=len(t),
-                    more=int((d > 0).sum()),
-                    equal=int((d == 0).sum()),
-                    fewer=int((d < 0).sum()),
-                    macro_pp=(100 * d / (40 * t.hi3)).mean(),
-                )
-            )
     rng = np.random.default_rng(615121)
     delta = np.array(paired).T
     draws = np.empty((20000, 12))
@@ -138,124 +119,12 @@ def rates():
             r[tag] = delta[:, j].mean()
             r[tag + "_lo"] = lo[j]
             r[tag + "_hi"] = hi[j]
-    return (pd.DataFrame(rows), pd.DataFrame(spread))
-
-
-def ci(x, den, unit, correction):
-    rng = np.random.default_rng(1250634)
-    out = []
-    num = np.column_stack([x, den])
-    for _ in range(100):
-        w = rng.multinomial(1024, np.ones(1024) / 1024, size=200)
-        v = w @ num
-        out.append(100 * v[:, : x.shape[1]] / (unit * v[:, x.shape[1] :]))
-    bounds = np.quantile(
-        np.concatenate(out), [0.025 / correction, 1 - 0.025 / correction], axis=0
-    )
-    return np.column_stack((100 * x.sum(0) / (unit * den.sum(0)), bounds.T))
-
-
-def stats():
-    raw = []
-    for k in KS:
-        a = pd.read_csv(CHECK / f"order_{k}.csv")
-        assert np.array_equal(a.id, np.arange(50000, 51024))
-        raw.append(a)
-    rows = []
-    for suffix in ["", "_3"]:
-        den = np.stack([v["hi" if suffix == "" else "hi3"] for v in raw], axis=1)
-        hit = np.stack(
-            [
-                v[
-                    ["ordered" + suffix]
-                    + [f"p{i}{suffix}" for i in range(5)]
-                    + ["rotate" + suffix, "previous" + suffix]
-                ].values
-                for v in raw
-            ],
-            axis=1,
-        )
-        assert (hit <= 8 * den[:, :, None]).all()
-        support = den.sum(0) > 0
-        idx = np.flatnonzero(support)
-        fixed = hit[:, :, 0]
-        diff = np.concatenate(
-            [
-                (fixed - other)[:, idx]
-                for other in [hit[:, :, 1:6].mean(-1), hit[:, :, 6], hit[:, :, 7]]
-            ],
-            axis=1,
-        )
-        limits = ci(diff, np.tile(den[:, idx], (1, 3)), 8, diff.shape[1]).reshape(
-            3, len(idx), 3
-        )
-        for i, k in enumerate(KS):
-            row = dict(
-                K=k,
-                ms=40 if not suffix else 120,
-                n=int(den[:, i].sum()),
-                waves=int((den[:, i] > 0).sum()),
-                fallback=int(raw[i].fallback.sum()),
-            )
-            if support[i]:
-                qq = 100 * hit[:, i, :].sum(0) / (row["n"] * 8)
-                row.update(
-                    correct=qq[0],
-                    shuffle=qq[1:6].mean(),
-                    lo_perm=qq[1:6].min(),
-                    hi_perm=qq[1:6].max(),
-                    rotate=qq[-2],
-                    previous=qq[-1],
-                )
-                for j, key in enumerate(["permutation", "rotation", "prior"]):
-                    d, l, h = limits[j, list(idx).index(i)]
-                    row.update({key: d, key + "_lo": l, key + "_hi": h})
-            rows.append(row)
-    frame = pd.DataFrame(rows)
-    frame.to_csv(CHECK / "independent.csv", float_format="%.6f", index=False)
-    print(frame.round(2).to_string(index=False))
-
-
-def comparison():
-    a = np.stack(
-        [
-            pd.read_csv(CHECK / f"test_{k}.csv")[
-                ["opportunities", "G", "C", "I", "phase", "false", "best_single"]
-            ].to_numpy()
-            for k in KS
-        ],
-        axis=1,
-    ).astype(float)
-    assert np.all(a[:, :, 0] == a[:, [0], 0])
-    r = np.random.default_rng(20261215)
-    dist = []
-    for _ in range(100):
-        w = r.multinomial(len(a), np.ones(len(a)) / len(a), size=200)
-        z = (w @ a.reshape(len(a), -1)).reshape(len(w), 6, -1)
-        dist.append(100 * (z[:, :, 1:2] - z[:, :, 2:4]) / z[:, :, :1])
-    q = 0.025 / 12
-    lo, hi = np.quantile(np.concatenate(dist), [q, 1 - q], axis=0)
-    result = pd.DataFrame(
-        a.sum(axis=0).astype(int),
-        columns=["opportunities", "G", "C", "I", "phase", "false", "best_single"],
-    )
-    result.insert(0, "K", KS)
-    for j, key in enumerate(("C", "I")):
-        result["diff_" + key] = 100 * (result.G - result[key]) / result.opportunities
-        result["lo_" + key] = lo[:, j]
-        result["hi_" + key] = hi[:, j]
-    result.to_csv(CHECK / "test.csv", index=False, float_format="%.5f")
-    print(result.round(2).to_string(index=False))
+    return (pd.DataFrame(rows), pd.DataFrame())
 
 
 if __name__ == "__main__":
     CHECK.mkdir(exist_ok=True, parents=True)
     extract()
-    for frame, name in zip(rates(), ("conditional_results", "paired_waves")):
-        if not frame.empty:
-            frame.to_csv(CHECK / (name + ".csv"), index=False)
-            print(frame.to_string(index=False))
-    if all((CHECK / f"order_{k}.csv").exists() for k in KS):
-        stats()
-    if all((CHECK / f"test_{k}.csv").exists() for k in KS):
-        comparison()
+    frame, _ = rates()
+    frame.to_csv(CHECK / "conditional_results.csv", index=False)
+    print(frame.to_string(index=False))

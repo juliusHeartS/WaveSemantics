@@ -1,0 +1,32 @@
+{
+  "250": {
+    "epoch": 2,
+    "sha256": "dba80a137368dbd9ca16711d8db427a7bc53646750c7d723907e262b64556f16",
+    "parameters": 128599
+  },
+  "500": {
+    "epoch": 2,
+    "sha256": "a73e67945f3ab35b2b41db70e4b43036b7c07ed29d82eb64013751a0fba3eb0f",
+    "parameters": 128599
+  },
+  "625": {
+    "epoch": 5,
+    "sha256": "2f0c9a1a29d0a4ab75ee61b73d76f7763a86b6e0328f876c7891713b71e1d802",
+    "parameters": 128599
+  },
+  "1000": {
+    "epoch": 2,
+    "sha256": "fa4fbfae271300d64a2758a00e4ed6e4bae77e55fa3f1652ae6a852d1474c4c9",
+    "parameters": 128599
+  },
+  "1250": {
+    "epoch": 3,
+    "sha256": "07a175f4ffb173b37bae5e3d77fb8bd6f3c041d8531303159f29a469d44ff140",
+    "parameters": 128599
+  },
+  "2500": {
+    "epoch": 14,
+    "sha256": "5ac6dfb2106de1f4c27c13fbc5a7489ab284432e987efc00597f72ff65d3acf7",
+    "parameters": 128599
+  }
+}
