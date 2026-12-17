@@ -6,13 +6,15 @@ Learn from a family of high-resolution signals and generate multiple complete wa
 
 The synthetic experiment spans one second. The EEG application uses two seconds of eyes-closed O2 from MPI-LEMON. The two experiments use separate fitted parameters and spectral references.
 
+[Reproduce the study by research question](docs/replication.md) · [Data preparation and numerical checks](docs/reproduction.md)
+
 ## Run the Transformer generator
 
 The [six Transformer checkpoints](weights/transformer/) ship with the code. Each checkpoint processes 19 overlapping intervals for one input resolution. The [version 1 release](https://github.com/juliusHeartS/WaveSemantics/releases/tag/v1.0.0) supplies the frozen feature extractors, conditional synthesis parameters, Conformer and eyes-closed EEG weights. The installer checks the [download inventory](config/assets.json). Inference checks the [Transformer hashes](config/transformer.json).
 
 Use Python 3.13, Git and curl. Run these commands from a fresh checkout. The example uses 625 observations of a one-second waveform and reconstructs 5000 samples.
 
-    git clone https://github.com/juliusHeartS/WaveSemantics.git
+    git clone --branch v1.0.0 --depth 1 https://github.com/juliusHeartS/WaveSemantics.git
     cd WaveSemantics
     python3.13 -m venv .venv
     source .venv/bin/activate

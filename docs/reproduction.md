@@ -2,6 +2,8 @@
 
 Run commands from the checkout root using Python 3.13 and the environment in [requirements.txt](../requirements.txt). The reference environment used Python 3.13.3 on Apple silicon. Evaluation uses the CPU and, when available, MPS for distance screening. The final distances are recomputed in float64. Use a writable location for `WAVE_HOME`. The default is `work/` under the repository root.
 
+For the complete result map, including the supplementary controls and transition analysis, see [Reproducing the study](replication.md). The commands below use fixed weights through Section 6. Fitting in Section 7 is optional.
+
 ## 1. Obtain the fitted coefficients
 
     python -m waves.assets all
