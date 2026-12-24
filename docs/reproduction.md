@@ -77,6 +77,20 @@ The one-record check is optional. The 123 source binaries total approximately 40
 
 Each record spans [0,2) s sampled at 2500 Hz, with voltage in µV. For inference and evaluation alone, `--roles AEH` suffices. The 400 evaluation windows come from 50 participants outside A and B. [evaluate_eeg.py](../waves/evaluate_eeg.py) writes per-wave measurements and participant-level paired contrasts. In eeg.csv, banda_dB measures absolute high-band log-power error, alineacion_banda measures normalised real cross-spectral alignment, and forma measures correlation over unobserved positions. A lower error and higher alignment or correlation indicate better agreement.
 
+### Episode timing in eyes-closed O2
+
+After installing the EEG parameters and extracting roles A, E and H, run from the checkout root.
+
+    python -m waves.eeg_episodes
+
+The [episode analysis](../waves/eeg_episodes.py) computes the 80th percentile of normalised superlet amplitude above the input Nyquist frequency using the 2,368 training windows. Each grid has its own threshold. Scoring uses 20 ms steps. The detector evaluates the Conformer and the output selected from eight draws on the same 400 held-out windows. It does not influence selection.
+
+Under `WAVE_HOME`, inspect the following files.
+
+- `results/eeg_episodes.csv` contains the counts and selected indices for all six grids. The script checks its SHA-256 digest against S3/counts.csv.
+- `results/eeg_episode_totals.csv` gives the pooled timing F1 in percent for Table 8. C denotes the Conformer and G the selected generator output. A joint match also recovers frequency and power at the reference peak.
+- `figures/eeg_episodes.pdf` reproduces Figure 14. The displayed 2 ms grid is checked at the scoring times. Matplotlib 3.10.9 was used for the manuscript. Label spacing can differ under the pinned environment.
+
 ## 6. Figures
 
     python -m waves.figures synthetic --k 250 500 625 1000 1250 2500

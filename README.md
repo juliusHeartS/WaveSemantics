@@ -10,11 +10,11 @@ The synthetic experiment spans one second. The EEG application uses two seconds 
 
 ## Run the Transformer generator
 
-The [six Transformer checkpoints](weights/transformer/) ship with the code. Each checkpoint processes 19 overlapping intervals for one input resolution. The [version 1 release](https://github.com/juliusHeartS/WaveSemantics/releases/tag/v1.0.0) supplies the frozen feature extractors, conditional synthesis parameters, Conformer and eyes-closed EEG weights. The installer checks the [download inventory](config/assets.json). Inference checks the [Transformer hashes](config/transformer.json).
+The [six Transformer checkpoints](weights/transformer/) ship with the code. Each checkpoint processes 19 overlapping intervals for one input resolution. The [model archives](https://github.com/juliusHeartS/WaveSemantics/releases/tag/v1.0.0) supply the frozen feature extractors, conditional synthesis parameters, Conformer and eyes-closed EEG weights. The installer checks the [download inventory](config/assets.json). Inference checks the [Transformer hashes](config/transformer.json).
 
 Use Python 3.13, Git and curl. Run these commands from a fresh checkout. The example uses 625 observations of a one-second waveform and reconstructs 5000 samples.
 
-    git clone --branch v1.0.0 --depth 1 https://github.com/juliusHeartS/WaveSemantics.git
+    git clone --depth 1 https://github.com/juliusHeartS/WaveSemantics.git
     cd WaveSemantics
     python3.13 -m venv .venv
     source .venv/bin/activate
@@ -32,6 +32,8 @@ Open **work/figures/transformer/validation_625.pdf** to compare the original, th
     python -m waves.trajectory
 
 This checks 16 test and 16 validation inputs on each grid against the saved aggregate metrics, event counts and selected-draw checksums. For the complete evaluation, run `python -m waves.trajectory --full`. [Reproduction instructions](docs/reproduction.md) describe dataset generation, the two selection protocols, EEG access and the output CSV files. To supply an observation array directly, see the [Python example](docs/method.md). All generated files use the local `work/` directory or the path set in `WAVE_HOME`.
+
+For eyes-closed EEG, follow the [MPI-LEMON instructions](docs/reproduction.md#5-mpi-lemon). The command `python -m waves.eeg_episodes` reproduces episode timing in Table 8 and the superlet maps in Figure 14.
 
 ## Notebooks
 

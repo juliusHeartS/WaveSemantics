@@ -16,14 +16,14 @@ VALID = (
 )
 
 
-def mapas(waves):
+def mapas(waves, *, centres=CENTROS):
     pad = 2800
     reflected = np.pad(
         waves - waves.mean(-1, keepdims=True), ((0, 0), (pad, pad)), mode="reflect"
     )
     spec = fft.fft(reflected)
     freq = fft.fftfreq(reflected.shape[1], 1 / FS)
-    amplitude = np.empty((len(waves), len(FREQ), len(CENTROS)), np.float32)
+    amplitude = np.empty((len(waves), len(FREQ), len(centres)), np.float32)
     phase = np.empty_like(amplitude)
     for i, f in enumerate(FREQ):
         coeff = []
@@ -31,7 +31,7 @@ def mapas(waves):
             kernel = (
                 2 * (freq > 0) * np.exp(-0.5 * ((freq - f) / (f / cycles)) ** 2)
             ).astype("float32")
-            wt = fft.ifft(spec * kernel, axis=-1)[:, pad + CENTROS]
+            wt = fft.ifft(spec * kernel, axis=-1)[:, pad + centres]
             coeff.append(np.abs(wt).clip(1e-15))
         amplitude[:, i] = np.cbrt(coeff[0] * coeff[1] * coeff[2])
         phase[:, i] = np.angle(wt)
